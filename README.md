@@ -96,6 +96,8 @@ de stride que mpv/ffmpeg rechaza; fijarlo con
   exigir actualizar la fuente del paquete.
 - Licencia: GPL-2.0, como el código del kernel del que procede.
 
+Y si alguien se atreve a ahondar más en el problema y mejorar la imagen, por favor, pásamelo y lo publicaremos. Por si alguien más profesional y más obsesivo que yo quiere afinar más la imagen.
+
 Si esto te ha servido y quieres agradecerlo, mándame un correo y dime gracias: es suficiente. Así podré hacer un seguimiento de la gente que lo ha utilizado. Escríbeme a murakami06@protonmail.com
 
 ## English
@@ -190,5 +192,7 @@ padding that mpv/ffmpeg rejects; set it with
 - The source code is from the 7.0 series; a big kernel jump may require
   updating the package source.
 - Licence: GPL-2.0, like the kernel code it comes from.
+
+And if anyone dares to dig deeper into the problem and improve the image, please send it to me and we will publish it. In case someone more professional and more obsessive than me wants to fine-tune the image further.
 
 If this helped you and you want to say thanks, just send me an email and say thank you: that's enough. That way I can keep track of the people who have used it. Write to me at murakami06@protonmail.com
