@@ -4,7 +4,8 @@
 # DKMS lo recompila solo con cada kernel nuevo.
 set -euo pipefail
 
-SRC="$HOME/atomisp-build/atomisp"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SRC="${1:-$SCRIPT_DIR/src}"
 PKG="atomisp-t100taf-dkms"
 VER="1.1"
 REL="1"
@@ -51,7 +52,7 @@ Section: kernel
 Priority: optional
 Architecture: all
 Depends: dkms, linux-headers-generic, linux-firmware-intel-graphics, build-essential
-Maintainer: Javier
+Maintainer: 06murakami
 Description: Driver atomisp para la camara MT9M114 del Asus T100TAF (DKMS)
  Modulos atomisp y atomisp_gmin_platform compilados desde la fuente
  oficial Ubuntu 7.0.0 con parche de Makefile, ioctls privados desbloqueados y
@@ -81,7 +82,8 @@ fi
 exit 0
 EOF
 
-chmod 755 "$STAGE/DEBIAN/postinst" "$STAGE/DEBIAN/prerm"
+chmod 755 "$STAGE" "$STAGE/DEBIAN" "$STAGE/DEBIAN/postinst" "$STAGE/DEBIAN/prerm"
+chmod -R a+rX "$STAGE/usr" "$STAGE/etc"
 dpkg-deb --root-owner-group --build "$STAGE" "$HOME/${PKG}_${VER}-${REL}_all.deb"
 echo "Paquete creado: $HOME/${PKG}_${VER}-${REL}_all.deb"
 ls -lh "$HOME/${PKG}_${VER}-${REL}_all.deb"

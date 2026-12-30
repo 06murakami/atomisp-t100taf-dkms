@@ -65,10 +65,9 @@ La versión **1.1** añade dos cosas sobre la 1.0:
   blancos, gamma, etc.) nunca se implementaron en este driver y siguen
   dando error 22; el ajuste va en los valores por defecto del driver.
 
-El `.deb` es el artefacto principal: lleva el código fuente ya parcheado.
-`crear_paquete_dkms.sh` regenera el paquete desde el árbol ya parcheado en
-`~/atomisp-build/atomisp` de la máquina donde se preparó; no parchea una
-fuente limpia desde cero.
+El código fuente ya parcheado está en `src/`, tal cual va dentro del `.deb`.
+`crear_paquete_dkms.sh` regenera el paquete desde ese árbol:
+`./crear_paquete_dkms.sh` crea el `.deb` en `$HOME`.
 
 ### Instalación
 
@@ -161,10 +160,9 @@ Version **1.1** adds two things over 1.0:
   were never implemented in this driver and still return error 22; the
   adjustment lives in the driver's default values.
 
-The `.deb` is the main artefact: it carries the already-patched source
-code. `crear_paquete_dkms.sh` regenerates the package from the
-already-patched tree in `~/atomisp-build/atomisp` on the machine where it
-was prepared; it does not patch a clean source tree from scratch.
+The already-patched source code is in `src/`, exactly as shipped inside
+the `.deb`. `crear_paquete_dkms.sh` regenerates the package from that tree:
+`./crear_paquete_dkms.sh` creates the `.deb` in `$HOME`.
 
 ### Installation
 
